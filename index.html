@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isroil Ravsanov — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f5f4f0;
+  --bg2:#eceae4;
+  --white:#ffffff;
+  --card:#ffffff;
+  --border:rgba(0,0,0,0.08);
+  --border2:rgba(0,0,0,0.14);
+  --text:#1a1a22;
+  --muted:#8a8a9a;
+  --muted2:#5a5a6a;
+  --accent:#5b4af7;
+  --accent2:#7c6af7;
+  --accent-light:rgba(91,74,247,0.08);
+  --accent-light2:rgba(91,74,247,0.14);
+  --green:#16a34a;
+  --red:#dc2626;
+  --shadow:0 2px 16px rgba(0,0,0,0.07);
+  --shadow2:0 8px 40px rgba(0,0,0,0.1);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:#ccc;border-radius:2px}
+::selection{background:var(--accent-light2);color:var(--accent)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:22px 56px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .35s ease;
+}
+nav.stuck{
+  padding:14px 56px;
+  background:rgba(245,244,240,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.logo{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted2);text-decoration:none;transition:color .2s;letter-spacing:.02em}
+.nav-links a:hover{color:var(--accent)}
+.nav-socials{display:flex;gap:8px;align-items:center}
+.nav-socials a{
+  display:flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:10px;
+  border:1px solid var(--border2);
+  font-size:17px;text-decoration:none;
+  transition:all .2s;background:var(--white);
+  color:var(--muted2);box-shadow:var(--shadow);
+}
+.nav-socials a:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.nav-socials a.tg:hover{color:#2aabee;border-color:rgba(42,171,238,.3);background:#f0faff}
+.nav-socials a.gh:hover{color:#1a1a22;border-color:rgba(0,0,0,.25);background:#f8f8f8}
+.nav-socials a.li:hover{color:#0077b5;border-color:rgba(0,119,181,.3);background:#f0f8ff}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:140px 56px 100px;
+  position:relative;overflow:hidden;
+}
+/* subtle dot grid */
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(0,0,0,.12) 1px,transparent 1px);
+  background-size:32px 32px;
+  opacity:.4;pointer-events:none;
+}
+.hero-blob{
+  position:absolute;top:-100px;right:200px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(91,74,247,.12) 0%,rgba(124,106,247,.06) 40%,transparent 70%);
+  pointer-events:none;border-radius:50%;
+}
+.hero-blob2{
+  position:absolute;bottom:-100px;left:-80px;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(16,163,74,.06) 0%,transparent 70%);
+  pointer-events:none;border-radius:50%;
+}
+.hero-content{position:relative;z-index:1;max-width:680px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted2);border:1px solid var(--border2);
+  background:var(--white);padding:7px 16px;border-radius:100px;
+  margin-bottom:28px;box-shadow:var(--shadow);
+  opacity:0;animation:fadeUp .5s .1s forwards;
+}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.hero-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,7vw,5.5rem);
+  font-weight:800;line-height:.93;letter-spacing:-.04em;
+  margin-bottom:20px;
+  opacity:0;animation:fadeUp .6s .2s forwards;
+}
+.hero-name .acc{color:var(--accent)}
+.hero-role{
+  font-family:'DM Mono',monospace;font-size:13px;color:var(--muted2);
+  margin-bottom:22px;letter-spacing:.01em;
+  opacity:0;animation:fadeUp .6s .32s forwards;
+}
+.hero-role b{color:var(--text);font-weight:600}
+.hero-bio{
+  font-size:15px;color:var(--muted2);line-height:1.85;max-width:520px;
+  margin-bottom:40px;font-weight:400;
+  opacity:0;animation:fadeUp .6s .42s forwards;
+}
+.hero-bio b{color:var(--text);font-weight:600}
+.hero-btns{
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .6s .52s forwards;
+}
+.btn-main{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.01em;
+  background:var(--accent);color:#fff;border:none;border-radius:10px;
+  padding:13px 26px;cursor:pointer;text-decoration:none;
+  transition:all .2s;box-shadow:0 4px 20px rgba(91,74,247,.35);
+}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(91,74,247,.4)}
+.btn-sec{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:13px;
+  color:var(--muted2);text-decoration:none;
+  background:var(--white);border:1px solid var(--border2);
+  border-radius:10px;padding:13px 22px;
+  transition:all .2s;box-shadow:var(--shadow);
+}
+.btn-sec:hover{color:var(--text);border-color:var(--border2);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.1)}
+
+/* ADMIN PANEL — fixed right side of hero */
+.admin-side{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);
+  z-index:150;display:flex;flex-direction:column;align-items:flex-end;gap:0;
+}
+.admin-tab{
+  display:flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.02em;
+  background:var(--white);color:var(--muted2);
+  border:1px solid var(--border2);border-right:none;
+  border-radius:10px 0 0 0;
+  padding:11px 18px 11px 16px;cursor:pointer;
+  transition:all .2s;box-shadow:-2px 0 12px rgba(0,0,0,.07);
+  white-space:nowrap;
+}
+.admin-tab:hover{color:var(--accent);border-color:rgba(91,74,247,.3)}
+.admin-tab i{font-size:14px}
+.admin-cred{
+  background:var(--white);border:1px solid var(--border2);border-right:none;border-top:none;
+  border-radius:0 0 0 10px;
+  padding:10px 16px;
+  font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);
+  line-height:1.8;text-align:right;
+  box-shadow:-2px 2px 12px rgba(0,0,0,.06);
+}
+.admin-cred b{color:var(--accent);font-weight:500}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTION ── */
+.sw{padding:96px 56px;max-width:980px;margin:0 auto}
+.sw.no-top{padding-top:0}
+.sec-label{
+  font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:48px;display:flex;align-items:center;gap:14px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border2)}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 240px;gap:56px;align-items:start;margin-top:48px}
+.atext p{font-size:15px;color:var(--muted2);line-height:1.9;font-weight:400;margin-bottom:18px}
+.atext p:last-child{margin-bottom:0}
+.atext p b{color:var(--text);font-weight:600}
+.stats{display:flex;flex-direction:column;gap:12px}
+.stat{
+  background:var(--white);border:1px solid var(--border);border-radius:14px;
+  padding:20px 22px;text-align:right;
+  box-shadow:var(--shadow);transition:transform .2s;
+}
+.stat:hover{transform:translateY(-2px)}
+.stat .n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);letter-spacing:-.04em;display:block;line-height:1}
+.stat .d{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-top:5px;display:block}
+.cv-link{
+  display:inline-flex;align-items:center;gap:9px;margin-top:32px;
+  font-family:'DM Mono',monospace;font-size:12px;color:var(--muted2);text-decoration:none;
+  padding:10px 20px;border:1px solid var(--border2);border-radius:8px;
+  background:var(--white);box-shadow:var(--shadow);transition:all .2s;
+}
+.cv-link:hover{color:var(--accent);border-color:rgba(91,74,247,.3);transform:translateY(-1px)}
+
+/* ── SKILLS ── */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.sg{
+  background:var(--white);border:1px solid var(--border);border-radius:16px;
+  padding:26px;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+}
+.sg:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
+.sg-t{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;font-weight:500}
+.si{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted2);padding:6px 0;transition:color .2s;cursor:default}
+.si:hover{color:var(--accent)}
+.si i{font-size:15px;color:var(--border2);transition:color .2s;width:18px;text-align:center}
+.si:hover i{color:var(--accent)}
+
+/* ── PROJECTS ── */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:48px}
+.proj-card{
+  background:var(--white);border:1px solid var(--border);border-radius:16px;
+  padding:28px;cursor:pointer;
+  transition:all .25s;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.proj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:rgba(91,74,247,.2)}
+.proj-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.proj-icon{font-size:22px;color:var(--accent);background:var(--accent-light);width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.proj-arr{font-size:18px;color:var(--muted);transition:all .2s}
+.proj-card:hover .proj-arr{transform:translate(3px,-3px);color:var(--accent)}
+.proj-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px;letter-spacing:-.01em}
+.proj-desc{font-size:13px;color:var(--muted2);line-height:1.7;font-weight:400;margin-bottom:16px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);
+  background:var(--accent-light);border:1px solid var(--accent-light2);
+  padding:3px 9px;border-radius:5px;font-weight:500;
+}
+.proj-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:12px}
+
+/* ── EXPERIENCE ── */
+.exp-list{margin-top:48px}
+.ei{
+  display:grid;grid-template-columns:185px 1fr;gap:28px;
+  padding:28px 0;border-bottom:1px solid var(--border);
+}
+.ei:first-child{border-top:1px solid var(--border)}
+.ei-period{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);line-height:1.7;margin-top:3px}
+.ei-dur{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);opacity:.6;display:block;margin-top:3px}
+.ei-role{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px;letter-spacing:-.01em}
+.ei-co{font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:10px;font-weight:500}
+.ei-desc{font-size:13px;color:var(--muted2);line-height:1.8;font-weight:400}
+.ei-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+
+/* ── CONTACT ── */
+.contact-box{
+  background:var(--white);border:1px solid var(--border);border-radius:20px;
+  padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:52px;
+  box-shadow:var(--shadow2);position:relative;overflow:hidden;
+}
+.contact-box::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:320px;height:320px;
+  background:radial-gradient(circle,rgba(91,74,247,.07),transparent 70%);
+  pointer-events:none;
+}
+.ctitle{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:14px}
+.cleft p{font-size:14px;color:var(--muted2);line-height:1.85;margin-bottom:28px}
+.c-email{display:flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:13px;color:var(--text);text-decoration:none;margin-bottom:22px;transition:color .2s;font-weight:500}
+.c-email:hover{color:var(--accent)}
+.c-email i{color:var(--accent);font-size:16px;flex-shrink:0}
+.c-socials{display:flex;gap:10px;flex-wrap:wrap}
+.c-socials a{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);
+  text-decoration:none;padding:8px 16px;
+  border:1px solid var(--border2);border-radius:8px;
+  background:var(--bg);transition:all .2s;
+}
+.c-socials a:hover{color:var(--accent);border-color:rgba(91,74,247,.3);background:var(--accent-light)}
+.cform{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.ff{display:flex;flex-direction:column;gap:6px}
+.ff label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.ff input,.ff textarea{
+  background:var(--bg);border:1px solid var(--border2);border-radius:10px;
+  padding:11px 14px;font-family:'Inter',sans-serif;font-size:14px;font-weight:400;
+  color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s;resize:none;
+}
+.ff input::placeholder,.ff textarea::placeholder{color:var(--muted)}
+.ff input:focus,.ff textarea:focus{border-color:rgba(91,74,247,.4);box-shadow:0 0 0 3px rgba(91,74,247,.07)}
+.ff textarea{min-height:100px;line-height:1.6}
+.btn-send{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:13px;color:#fff;
+  background:var(--accent);border:none;border-radius:10px;padding:13px;
+  cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(91,74,247,.3);
+}
+.btn-send:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(91,74,247,.4)}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:28px 56px;display:flex;align-items:center;justify-content:space-between;background:var(--white)}
+.ft{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)}
+.ft b{color:var(--muted2)}
+
+/* ── ADMIN OVERLAY ── */
+#admin-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.4);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+}
+#admin-overlay.open{display:flex}
+
+/* LOGIN */
+.login-box{
+  background:var(--white);border:1px solid var(--border2);border-radius:20px;
+  padding:44px;width:380px;box-shadow:var(--shadow2);
+  animation:fadeUp .3s ease;
+}
+.login-title{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
+.login-sub{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:28px}
+.lf{display:flex;flex-direction:column;gap:14px}
+.lf .ff input{font-size:14px;padding:12px 14px}
+.login-err{font-family:'DM Mono',monospace;font-size:12px;color:var(--red);display:none;margin-top:2px;display:flex;align-items:center;gap:6px;opacity:0;height:0;overflow:hidden;transition:all .2s}
+.login-err.show{opacity:1;height:auto}
+.btn-login{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:13px;color:#fff;
+  background:var(--accent);border:none;border-radius:10px;
+  padding:13px;cursor:pointer;transition:all .2s;width:100%;
+  box-shadow:0 4px 16px rgba(91,74,247,.3);
+}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(91,74,247,.4)}
+.login-close{width:100%;text-align:center;margin-top:10px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);cursor:pointer;background:none;border:none;transition:color .2s}
+.login-close:hover{color:var(--text)}
+
+/* ADMIN PANEL */
+#admin-panel{
+  background:var(--white);border:1px solid var(--border2);border-radius:20px;
+  width:680px;max-height:85vh;overflow:hidden;
+  display:flex;flex-direction:column;
+  animation:fadeUp .3s ease;box-shadow:var(--shadow2);
+}
+.ap-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 28px;border-bottom:1px solid var(--border);flex-shrink:0;
+  background:var(--bg);
+}
+.ap-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.ap-title i{color:var(--accent)}
+.ap-header-right{display:flex;align-items:center;gap:10px}
+.btn-add-proj{
+  display:flex;align-items:center;gap:7px;
+  font-family:'DM Mono',monospace;font-size:12px;
+  background:var(--accent);color:#fff;border:none;border-radius:8px;
+  padding:9px 18px;cursor:pointer;transition:all .2s;
+  box-shadow:0 2px 10px rgba(91,74,247,.3);
+}
+.btn-add-proj:hover{opacity:.88;transform:translateY(-1px)}
+.ap-close{
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--border2);
+  background:none;color:var(--muted2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  transition:all .2s;
+}
+.ap-close:hover{color:var(--text);border-color:var(--border2);background:var(--bg)}
+.ap-body{padding:20px 28px;overflow-y:auto;flex:1}
+.ap-proj-list{display:flex;flex-direction:column;gap:10px}
+.ap-proj-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg);border:1px solid var(--border);border-radius:12px;
+  padding:14px 18px;gap:12px;
+  transition:border-color .2s;
+}
+.ap-proj-item:hover{border-color:var(--border2)}
+.ap-proj-info{flex:1;min-width:0}
+.ap-proj-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-proj-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.ap-proj-actions{display:flex;gap:8px;flex-shrink:0}
+.btn-edit{
+  display:flex;align-items:center;gap:5px;
+  font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);
+  border:1px solid var(--border2);background:var(--white);border-radius:7px;
+  padding:6px 13px;cursor:pointer;transition:all .2s;
+}
+.btn-edit:hover{color:var(--accent);border-color:rgba(91,74,247,.3);background:var(--accent-light)}
+.btn-del{
+  display:flex;align-items:center;gap:5px;
+  font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);
+  border:1px solid var(--border2);background:var(--white);border-radius:7px;
+  padding:6px 13px;cursor:pointer;transition:all .2s;
+}
+.btn-del:hover{color:var(--red);border-color:rgba(220,38,38,.3);background:#fff5f5}
+.ap-form{
+  background:var(--bg);border:1px solid var(--border2);border-radius:14px;
+  padding:22px;margin-bottom:16px;display:none;flex-direction:column;gap:14px;
+}
+.ap-form.show{display:flex}
+.ap-form-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px;color:var(--accent)}
+.ap-form .ff input,.ap-form .ff textarea{font-size:13px;padding:10px 13px;background:var(--white)}
+.ap-form .ff textarea{min-height:80px;line-height:1.5}
+.ap-form-btns{display:flex;gap:10px}
+.btn-save{font-family:'DM Mono',monospace;font-size:12px;color:#fff;background:var(--accent);border:none;border-radius:8px;padding:9px 20px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.btn-save:hover{opacity:.85;transform:translateY(-1px)}
+.btn-cancel{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted2);background:var(--white);border:1px solid var(--border2);border-radius:8px;padding:9px 20px;cursor:pointer;transition:all .2s}
+.btn-cancel:hover{color:var(--text)}
+
+/* PROJECT MODAL */
+#proj-modal{
+  position:fixed;inset:0;z-index:600;
+  background:rgba(0,0,0,.45);backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;
+}
+#proj-modal.open{display:flex}
+.pm-box{
+  background:var(--white);border:1px solid var(--border2);border-radius:22px;
+  padding:44px;width:480px;max-width:92vw;
+  animation:fadeUp .3s ease;position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.15);
+}
+.pm-close{
+  position:absolute;top:16px;right:16px;
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--border2);
+  background:var(--bg);color:var(--muted2);cursor:pointer;font-size:15px;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.pm-close:hover{color:var(--text);background:var(--bg2)}
+.pm-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.pm-name{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-.04em;margin-bottom:12px;color:var(--text)}
+.pm-desc{font-size:14px;color:var(--muted2);line-height:1.8;margin-bottom:24px}
+.pm-tech-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.pm-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.pm-tag{
+  display:flex;align-items:center;gap:7px;
+  font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);font-weight:500;
+  background:var(--accent-light);border:1px solid var(--accent-light2);
+  padding:7px 14px;border-radius:8px;
+}
+.pm-tag i{font-size:14px}
+.pm-link{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);font-weight:500;
+  text-decoration:none;border:1px solid rgba(91,74,247,.3);border-radius:10px;
+  padding:10px 20px;transition:all .2s;background:var(--accent-light);
+}
+.pm-link:hover{background:rgba(91,74,247,.15);transform:translateY(-1px)}
+
+/* FADE IN */
+.fi{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1)}
+.fi.v{opacity:1;transform:translateY(0)}
+.fi[data-d="1"]{transition-delay:.07s}
+.fi[data-d="2"]{transition-delay:.14s}
+.fi[data-d="3"]{transition-delay:.21s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav,nav.stuck{padding:14px 20px}
+  .nav-links{display:none}
+  #hero{padding:120px 20px 80px}
+  .sw{padding:72px 20px}
+  .about-grid{grid-template-columns:1fr}
+  .stats{flex-direction:row;flex-wrap:wrap}
+  .stat{flex:1;min-width:110px}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .ei{grid-template-columns:1fr}
+  .contact-box{grid-template-columns:1fr;padding:28px;gap:36px}
+  footer{padding:22px 20px;flex-direction:column;gap:6px;text-align:center}
+  #admin-panel{width:92vw}
+  .pm-box{padding:28px}
+  .admin-side{top:auto;bottom:80px;transform:none}
+}
+@media(max-width:480px){.skills-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">ir<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">haqida</a></li>
+    <li><a href="#skills">ko'nikmalar</a></li>
+    <li><a href="#projects">loyihalar</a></li>
+    <li><a href="#experience">tajriba</a></li>
+    <li><a href="#contact">aloqa</a></li>
+  </ul>
+  <div class="nav-socials">
+    <a class="tg" href="https://t.me/rixsitillo1212" target="_blank" title="Telegram">
+      <i class="bi bi-telegram"></i>
+    </a>
+    <a class="gh" href="https://github.com/isroilravsanov9-hub" target="_blank" title="GitHub">
+      <i class="bi bi-github"></i>
+    </a>
+    <a class="li" href="https://www.linkedin.com/in/%D0%B8%D1%81%D1%80%D0%BE%D0%B8%D0%BB-%D1%80%D0%B0%D0%B2%D1%88%D0%B0%D0%BD%D0%BE%D0%B2-26b586405/" target="_blank" title="LinkedIn">
+      <i class="bi bi-linkedin"></i>
+    </a>
+  </div>
+</nav>
+
+<!-- ADMIN — right side of first page -->
+<div class="admin-side">
+  <button class="admin-tab" onclick="openAdminOverlay()">
+    <i class="bi bi-shield-lock"></i> Admin panel
+  </button>
+  <div class="admin-cred">
+    login: <b>admin</b><br>
+    parol: <b>isroil2025</b>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Toshkent — ochiq ishga</div>
+    <h1 class="hero-name">Isroil<br><span class="acc">Ravsanov</span></h1>
+    <div class="hero-role"><b>Frontend</b> developer</div>
+    <p class="hero-bio">
+      Chiroyli va <b>tez ishlaydigan</b> interfeyslar yaratishga ixtisoslashganman.
+      6 oy davomida HTML, CSS, JavaScript va React chuqur o'rgandim.
+    </p>
+    <div class="hero-btns">
+      <a href="mailto:isroil@email.com" class="btn-main">
+        <i class="bi bi-envelope"></i> Aloqa
+      </a>
+      <a href="#projects" class="btn-sec">
+        Loyihalar <i class="bi bi-arrow-down"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="sw" id="about">
+  <div class="sec-label fi">haqida</div>
+  <div class="about-grid">
+    <div class="atext fi" data-d="1">
+      <p>Men <b>frontend developer</b>man. 6 oy oldin birinchi kod satrini yozdim — hozir esa real foydalanuvchilar ishlataydigan sahifalar qurmoqdaman. Haftada 3 marta, kuniga <b>2 soatdan</b> qat'iy jadval bilan o'rgandim.</p>
+      <p>Menga yoqadigan narsa — <b>dizayn va kodning uyg'unligi</b>. Pikselgacha aniq interfeyslar, silliq animatsiyalar va toza, o'qilishi oson kod yozishga harakat qilaman.</p>
+      <p>Hali o'rganadigan narsalarim ko'p — bu meni <b>yanada ishtiyoqliroq</b> qiladi.</p>
+      <a href="#" class="cv-link"><i class="bi bi-download"></i> CV yuklab olish</a>
+    </div>
+    <div class="stats fi" data-d="2">
+      <div class="stat"><span class="n">6</span><span class="d">oy frontend</span></div>
+      <div class="stat"><span class="n">72+</span><span class="d">dars sessiyasi</span></div>
+      <div class="stat"><span class="n">10+</span><span class="d">loyiha yaratilgan</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="sw no-top" id="skills">
+  <div class="sec-label fi">ko'nikmalar</div>
+  <div class="skills-grid">
+    <div class="sg fi">
+      <div class="sg-t">Frontend</div>
+      <div class="si"><i class="bi bi-filetype-html"></i>HTML5 / CSS3</div>
+      <div class="si"><i class="bi bi-filetype-js"></i>JavaScript ES6+</div>
+      <div class="si"><i class="bi bi-braces"></i>React.js</div>
+      <div class="si"><i class="bi bi-wind"></i>Tailwind CSS</div>
+      <div class="si"><i class="bi bi-filetype-scss"></i>SCSS / Sass</div>
+      <div class="si"><i class="bi bi-phone"></i>Responsive Design</div>
+    </div>
+    <div class="sg fi" data-d="1">
+      <div class="sg-t">Toollar</div>
+      <div class="si"><i class="bi bi-git"></i>Git / GitHub</div>
+      <div class="si"><i class="bi bi-code-square"></i>VS Code</div>
+      <div class="si"><i class="bi bi-pen"></i>Figma</div>
+      <div class="si"><i class="bi bi-lightning"></i>npm / Vite</div>
+      <div class="si"><i class="bi bi-bug"></i>Chrome DevTools</div>
+      <div class="si"><i class="bi bi-plug"></i>REST API</div>
+    </div>
+    <div class="sg fi" data-d="2">
+      <div class="sg-t">O'rganmoqda</div>
+      <div class="si"><i class="bi bi-triangle"></i>Next.js</div>
+      <div class="si"><i class="bi bi-filetype-tsx"></i>TypeScript</div>
+      <div class="si"><i class="bi bi-layers"></i>Redux / Zustand</div>
+      <div class="si"><i class="bi bi-server"></i>Node.js</div>
+      <div class="si"><i class="bi bi-stars"></i>Framer Motion</div>
+      <div class="si"><i class="bi bi-check2-circle"></i>Unit Testing</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="sw no-top" id="projects">
+  <div class="sec-label fi">loyihalar</div>
+  <div class="proj-grid fi" id="proj-grid"></div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="sw no-top" id="experience">
+  <div class="sec-label fi">tajriba</div>
+  <div class="exp-list">
+    <div class="ei fi">
+      <div>
+        <div class="ei-period">Mart 2025 — hozir</div>
+        <span class="ei-dur">1+ oy</span>
+      </div>
+      <div>
+        <div class="ei-role">Junior Frontend Developer</div>
+        <div class="ei-co">Frilanser — qisman</div>
+        <div class="ei-desc">Kichik bizneslar uchun landing page va veb-saytlar tayyorlamoqdaman. Figmadan kod yaratish jarayonini mustaqil bajarmoqdaman.</div>
+        <div class="ei-tags"><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">Figma</span><span class="tag">GitHub</span></div>
+      </div>
+    </div>
+    <div class="ei fi">
+      <div>
+        <div class="ei-period">Okt 2024 — Mart 2025</div>
+        <span class="ei-dur">6 oy</span>
+      </div>
+      <div>
+        <div class="ei-role">Frontend O'rganuvchi</div>
+        <div class="ei-co">O'z-o'zini o'qitish</div>
+        <div class="ei-desc">Haftada 3 marta, kuniga 2 soatdan qat'iy jadval bilan o'rgandim. HTML/CSS → JavaScript → React yo'lida 72+ dars sessiyasi o'tdim.</div>
+        <div class="ei-tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Git</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sw no-top" id="contact">
+  <div class="contact-box fi">
+    <div class="cleft">
+      <div class="sec-label" style="margin-bottom:16px">aloqa</div>
+      <div class="ctitle">Birgalikda<br>yarataylik.</div>
+      <p>Loyiha, hamkorlik yoki oddiy salom uchun — yozing, tez javob beraman!</p>
+      <a href="mailto:isroil@email.com" class="c-email"><i class="bi bi-envelope-fill"></i> isroil@email.com</a>
+      <div class="c-socials">
+        <a href="https://t.me/rixsitillo1212" target="_blank"><i class="bi bi-telegram"></i>Telegram</a>
+        <a href="https://github.com/isroilravsanov9-hub" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        <a href="https://www.linkedin.com/in/%D0%B8%D1%81%D1%80%D0%BE%D0%B8%D0%BB-%D1%80%D0%B0%D0%B2%D1%88%D0%B0%D0%BD%D0%BE%D0%B2-26b586405/" target="_blank"><i class="bi bi-linkedin"></i>LinkedIn</a>
+      </div>
+    </div>
+    <form class="cform" onsubmit="handleForm(event)">
+      <div class="ff"><label>To'liq ism</label><input type="text" placeholder="Ismingiz" required></div>
+      <div class="ff"><label>Email</label><input type="email" placeholder="email@gmail.com" required></div>
+      <div class="ff"><label>Xabar</label><textarea placeholder="Salom!..." required></textarea></div>
+      <button type="submit" class="btn-send" id="sbtn"><i class="bi bi-send"></i> Yuborish</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">© 2025 — <b>Isroil Ravsanov</b></div>
+  <div class="ft" style="opacity:.5;font-size:10px">HTML · CSS · JavaScript</div>
+</footer>
+
+<!-- ADMIN OVERLAY -->
+<div id="admin-overlay">
+  <div class="login-box" id="login-box">
+    <div class="login-title">Admin <span style="color:var(--accent)">Panel</span></div>
+    <div class="login-sub">// faqat admin uchun kirish</div>
+    <div class="lf">
+      <div class="ff"><label>Login</label><input type="text" id="adm-user" placeholder="login" autocomplete="off"></div>
+      <div class="ff"><label>Parol</label><input type="password" id="adm-pass" placeholder="parol"></div>
+      <div class="login-err" id="login-err"><i class="bi bi-x-circle-fill"></i> Login yoki parol noto'g'ri</div>
+      <button class="btn-login" onclick="doLogin()"><i class="bi bi-box-arrow-in-right"></i> Kirish</button>
+      <button class="login-close" onclick="closeAdmin()">Bekor qilish</button>
+    </div>
+  </div>
+
+  <div id="admin-panel" style="display:none">
+    <div class="ap-header">
+      <div class="ap-title"><i class="bi bi-shield-fill-check"></i>Loyihalar boshqaruvi</div>
+      <div class="ap-header-right">
+        <button class="btn-add-proj" onclick="showAddForm()"><i class="bi bi-plus-lg"></i> Qo'shish</button>
+        <button class="ap-close" onclick="closeAdmin()"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+    <div class="ap-body">
+      <div class="ap-form" id="ap-form">
+        <div class="ap-form-title" id="ap-form-title">Yangi loyiha</div>
+        <div class="ff"><label>Loyiha nomi</label><input type="text" id="f-pname" placeholder="Portfolio Generator"></div>
+        <div class="ff"><label>Tavsif</label><textarea id="f-pdesc" placeholder="Loyiha haqida..."></textarea></div>
+        <div class="ff"><label>Texnologiyalar (vergul bilan)</label><input type="text" id="f-ptags" placeholder="React, Tailwind, Vite"></div>
+        <div class="ff"><label>Havola (URL)</label><input type="url" id="f-plink" placeholder="https://github.com/..."></div>
+        <div class="ff"><label>Sana</label><input type="text" id="f-pdate" placeholder="Aprel 2025"></div>
+        <div class="ap-form-btns">
+          <button class="btn-save" onclick="saveProject()"><i class="bi bi-check-lg"></i> Saqlash</button>
+          <button class="btn-cancel" onclick="cancelForm()">Bekor qilish</button>
+        </div>
+      </div>
+      <div class="ap-proj-list" id="ap-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT MODAL -->
+<div id="proj-modal">
+  <div class="pm-box">
+    <button class="pm-close" onclick="closeProjModal()"><i class="bi bi-x-lg"></i></button>
+    <div class="pm-label">Loyiha</div>
+    <div class="pm-name" id="pm-name"></div>
+    <div class="pm-desc" id="pm-desc"></div>
+    <div class="pm-tech-label">Texnologiyalar</div>
+    <div class="pm-tags" id="pm-tags"></div>
+    <a href="#" class="pm-link" id="pm-link" target="_blank"><i class="bi bi-box-arrow-up-right"></i> Loyihani ochish</a>
+  </div>
+</div>
+
+<script>
+const TECH_ICONS={
+  'html':'bi-filetype-html','html5':'bi-filetype-html','css':'bi-filetype-css','css3':'bi-filetype-css',
+  'javascript':'bi-filetype-js','js':'bi-filetype-js','es6+':'bi-filetype-js',
+  'react':'bi-braces','react.js':'bi-braces','next.js':'bi-triangle','nextjs':'bi-triangle',
+  'vue':'bi-filetype-vue','tailwind':'bi-wind','tailwind css':'bi-wind',
+  'scss':'bi-filetype-scss','sass':'bi-filetype-scss',
+  'typescript':'bi-filetype-tsx','ts':'bi-filetype-tsx',
+  'git':'bi-git','github':'bi-github','figma':'bi-pen',
+  'vite':'bi-lightning','node.js':'bi-server','nodejs':'bi-server',
+  'rest api':'bi-plug','api':'bi-plug','redux':'bi-layers','localstorage':'bi-hdd',
+  'json':'bi-filetype-json','bootstrap':'bi-bootstrap','css grid':'bi-grid',
+  'css animations':'bi-stars',
+};
+function getTechIcon(t){return TECH_ICONS[t.toLowerCase().trim()]||'bi-code-slash'}
+
+const DEFAULT_PROJECTS=[
+  {id:1,name:'Portfolio Generator',desc:"Foydalanuvchi ma'lumotlarini kiritib, darhol portfolio yarataydigan veb-ilova. Jonli preview va HTML eksport funksiyasi mavjud.",tags:'HTML, CSS, JavaScript',link:'#',date:'Aprel 2025'},
+  {id:2,name:'E-Commerce Landing',desc:"Mahalliy biznes uchun zamonaviy onlayn do'kon sahifasi. Mobil qurilmalarga to'liq moslashtirilgan.",tags:'React, Tailwind CSS, Vite',link:'#',date:'Mart 2025'},
+  {id:3,name:'Weather Dashboard',desc:"OpenWeatherMap API bilan ulangan ob-havo ilovasi. 5 kunlik prognoz mavjud.",tags:'React, REST API, SCSS',link:'#',date:'Fevral 2025'},
+  {id:4,name:'Task Manager',desc:"LocalStorage bilan ishlaydigan vazifalar boshqaruvchisi. Drag-and-drop va dark mode mavjud.",tags:'JavaScript, CSS Grid, LocalStorage',link:'#',date:'Yanvar 2025'},
+  {id:5,name:'IT Kurs Landing',desc:"IT ta'lim markazi uchun kurs reklama sahifasi. Animatsiyali hero va FAQ accordion.",tags:'HTML, CSS Animations, JavaScript',link:'#',date:'Dekabr 2024'},
+  {id:6,name:'Quiz App',desc:"Turli mavzularda test o'tkazish ilovasi. Natijalar tahlili va vaqt sanagich.",tags:'JavaScript, CSS, JSON',link:'#',date:'Noyabr 2024'},
+];
+
+function getProjects(){
+  try{const s=localStorage.getItem('pf_projects');return s?JSON.parse(s):DEFAULT_PROJECTS;}catch{return DEFAULT_PROJECTS;}
+}
+function saveProjects(p){try{localStorage.setItem('pf_projects',JSON.stringify(p));}catch{}}
+
+function renderPublicProjects(){
+  const g=document.getElementById('proj-grid');
+  const ps=getProjects();
+  if(!ps.length){g.innerHTML='<p style="color:var(--muted);font-family:\'DM Mono\',monospace;font-size:13px;grid-column:1/-1;padding:20px 0">Hozircha loyihalar yo\'q</p>';return;}
+  g.innerHTML=ps.map(p=>`
+    <div class="proj-card fi" onclick="openProjModal(${p.id})">
+      <div class="proj-card-top">
+        <div class="proj-icon"><i class="bi bi-folder2-open"></i></div>
+        <i class="bi bi-arrow-up-right proj-arr"></i>
+      </div>
+      <div class="proj-name">${p.name}</div>
+      <div class="proj-desc">${p.desc}</div>
+      <div class="proj-tags">${p.tags.split(',').map(t=>`<span class="tag">${t.trim()}</span>`).join('')}</div>
+      <div class="proj-date"><i class="bi bi-calendar3"></i> ${p.date}</div>
+    </div>`).join('');
+  g.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+}
+
+function openProjModal(id){
+  const p=getProjects().find(x=>x.id===id);if(!p)return;
+  document.getElementById('pm-name').textContent=p.name;
+  document.getElementById('pm-desc').textContent=p.desc;
+  document.getElementById('pm-tags').innerHTML=p.tags.split(',').map(t=>
+    `<span class="pm-tag"><i class="bi ${getTechIcon(t)}"></i>${t.trim()}</span>`).join('');
+  const lnk=document.getElementById('pm-link');
+  lnk.href=p.link||'#';
+  lnk.style.display=(p.link&&p.link!=='#')?'inline-flex':'none';
+  document.getElementById('proj-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeProjModal(){document.getElementById('proj-modal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('proj-modal').addEventListener('click',function(e){if(e.target===this)closeProjModal();});
+
+let adminLoggedIn=false,editingId=null;
+
+function openAdminOverlay(){
+  document.getElementById('admin-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  adminLoggedIn?showAdminPanel():showLoginBox();
+}
+function showLoginBox(){
+  document.getElementById('login-box').style.display='block';
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('login-err').classList.remove('show');
+  document.getElementById('adm-user').value='';document.getElementById('adm-pass').value='';
+}
+function showAdminPanel(){
+  document.getElementById('login-box').style.display='none';
+  document.getElementById('admin-panel').style.display='flex';
+  renderAdminList();
+}
+function closeAdmin(){document.getElementById('admin-overlay').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('admin-overlay').addEventListener('click',function(e){if(e.target===this)closeAdmin();});
+
+function doLogin(){
+  const u=document.getElementById('adm-user').value.trim();
+  const p=document.getElementById('adm-pass').value;
+  if(u==='admin'&&p==='isroil2025'){adminLoggedIn=true;showAdminPanel();}
+  else{document.getElementById('login-err').classList.add('show');document.getElementById('adm-pass').value='';}
+}
+document.getElementById('adm-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('adm-user').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+function renderAdminList(){
+  const list=document.getElementById('ap-list');
+  const ps=getProjects();
+  if(!ps.length){list.innerHTML='<p style="color:var(--muted);font-family:\'DM Mono\',monospace;font-size:12px;padding:10px 0">Loyihalar yo\'q</p>';return;}
+  list.innerHTML=ps.map(p=>`
+    <div class="ap-proj-item">
+      <div class="ap-proj-info">
+        <div class="ap-proj-name"><i class="bi bi-folder2" style="color:var(--accent);margin-right:6px"></i>${p.name}</div>
+        <div class="ap-proj-tags">${p.tags.split(',').map(t=>`<span class="tag">${t.trim()}</span>`).join('')}</div>
+      </div>
+      <div class="ap-proj-actions">
+        <button class="btn-edit" onclick="editProject(${p.id})"><i class="bi bi-pencil"></i> O'zgartirish</button>
+        <button class="btn-del" onclick="deleteProject(${p.id})"><i class="bi bi-trash3"></i> O'chirish</button>
+      </div>
+    </div>`).join('');
+}
+
+function showAddForm(){
+  editingId=null;
+  document.getElementById('ap-form-title').textContent="Yangi loyiha qo'shish";
+  ['f-pname','f-pdesc','f-ptags','f-plink','f-pdate'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ap-form').classList.add('show');
+  document.getElementById('f-pname').focus();
+}
+function editProject(id){
+  const p=getProjects().find(x=>x.id===id);if(!p)return;
+  editingId=id;
+  document.getElementById('ap-form-title').textContent='Loyihani tahrirlash';
+  document.getElementById('f-pname').value=p.name;
+  document.getElementById('f-pdesc').value=p.desc;
+  document.getElementById('f-ptags').value=p.tags;
+  document.getElementById('f-plink').value=p.link||'';
+  document.getElementById('f-pdate').value=p.date||'';
+  document.getElementById('ap-form').classList.add('show');
+  document.getElementById('f-pname').focus();
+  document.getElementById('ap-form').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function cancelForm(){document.getElementById('ap-form').classList.remove('show');editingId=null;}
+function saveProject(){
+  const name=document.getElementById('f-pname').value.trim();
+  const desc=document.getElementById('f-pdesc').value.trim();
+  const tags=document.getElementById('f-ptags').value.trim();
+  const link=document.getElementById('f-plink').value.trim();
+  const date=document.getElementById('f-pdate').value.trim();
+  if(!name||!tags){alert('Ism va texnologiyalar majburiy!');return;}
+  let ps=getProjects();
+  if(editingId){ps=ps.map(p=>p.id===editingId?{...p,name,desc,tags,link,date}:p);}
+  else{const nid=ps.length?Math.max(...ps.map(x=>x.id))+1:1;ps.push({id:nid,name,desc,tags,link,date});}
+  saveProjects(ps);cancelForm();renderAdminList();renderPublicProjects();
+}
+function deleteProject(id){
+  if(!confirm("Haqiqatan o'chirmoqchimisiz?"))return;
+  saveProjects(getProjects().filter(p=>p.id!==id));
+  renderAdminList();renderPublicProjects();
+}
+
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>50));
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v');});
+},{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+
+function handleForm(e){
+  e.preventDefault();
+  const btn=document.getElementById('sbtn');
+  btn.innerHTML='<i class="bi bi-check-lg"></i> Yuborildi!';
+  btn.style.background='var(--green)';
+  setTimeout(()=>{btn.innerHTML='<i class="bi bi-send"></i> Yuborish';btn.style.background='';e.target.reset();},3000);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+renderPublicProjects();
+</script>
+</body>
+</html>
